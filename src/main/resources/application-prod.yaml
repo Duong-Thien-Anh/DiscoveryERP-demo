@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: discovery-service
+  security:
+    user:
+      name: ${EUREKA_USERNAME:admin}
+      password: ${EUREKA_PASSWORD:admin123}
+      roles: ADMIN
+
+app:
+  security:
+    enabled: true
+
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: ${EUREKA_HOSTNAME:discovery-service}
+    prefer-ip-address: true
+    lease-renewal-interval-in-seconds: 30
+    lease-expiration-duration-in-seconds: 90
+  
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  
+  server:
+    # Enable self-preservation in production
+    enable-self-preservation: true
+    # Wait time before accepting requests (ms)
+    wait-time-in-ms-when-sync-empty: 5000
+    response-cache-update-interval-ms: 10000
+    eviction-interval-timer-in-ms: 15000
+    renewal-percent-threshold: 0.85
+    # Number of threads for replication
+    max-threads-for-peer-replication: 20
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+      roles: ADMIN
+
+logging:
+  level:
+    root: WARN
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+

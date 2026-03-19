@@ -1,3 +1,53 @@
 spring:
   application:
-    name: DiscoveryERP-Service
+    name: discovery-service
+
+server:
+  port: 8761
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+  
+  client:
+    # Don't register this Eureka server with itself
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}/eureka/
+  
+  server:
+    # Disable self-preservation mode in development
+    enable-self-preservation: false
+    # Response cache update interval
+    response-cache-update-interval-ms: 5000
+    # Eviction interval for expired instances
+    eviction-interval-timer-in-ms: 5000
+    # Renewal threshold percentage
+    renewal-percent-threshold: 0.85
+    # Expected number of renewal per minute
+    expected-client-renewal-interval-seconds: 30
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env
+  endpoint:
+    health:
+      show-details: always
+
+# Logging
+logging:
+  level:
+    root: INFO
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+app:
+  security:
+    enabled: false
